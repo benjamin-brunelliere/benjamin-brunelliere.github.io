@@ -177,6 +177,26 @@ footer{padding:44px 0 36px;color:var(--muted);font-size:12px;display:flex;justif
 .thm-paths span::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:var(--line)}
 .thm-paths i{position:absolute;left:0;top:0;height:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
 .thm-paths .wip-bar i{background:#ffc773;box-shadow:none}
+@media (min-width:1400px){
+  .wrap{width:min(1320px,100% - 80px)}
+  body{font-size:17px}
+  .lead{font-size:18.5px;max-width:48ch}
+  .badge{font-size:13.5px}
+  .links a{font-size:14.5px}
+  .hero h1{font-size:clamp(92px,6.4vw,112px)}
+  .visual{min-height:520px}
+  .visual svg.shield{width:min(380px,80%)}
+  .skill h3{font-size:15px}.skill p{font-size:13px}
+  .card p,.step p,.timeline p{font-size:14px}
+  .card h3{font-size:17px}
+  .metric span{font-size:13.5px}
+  .chip{font-size:13px}
+}
+@media (min-width:1800px){
+  .wrap{width:min(1440px,100% - 120px)}
+  body{font-size:18px}
+  .lead{font-size:19.5px}
+}
 /* Responsive */
 @media (max-width:1000px){
   .links{display:none}
