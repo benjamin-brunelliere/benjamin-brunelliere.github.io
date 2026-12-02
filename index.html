@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benjamin Brunellière · Analyste SOC</title>
+<meta name="description" content="Analyste SOC N2/N3 : réponse à incident, DFIR, automatisation SOAR et IA pour un SOC augmenté.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout : nuit bleue, titre serif à gauche, bouclier néon à droite, sections en rangées sobres séparées par des sur-titres monospace. */
+:root{
+  --bg:#06080e;
+  --surface:#0c111c;
+  --line:#1a2333;
+  --text:#e9edf6;
+  --muted:#8b95ab;
+  --accent:#3d8bff;
+  --glow:#6fb2ff;
+  --accent-soft:rgba(61,139,255,.12);
+  --display:"Instrument Serif", "Times New Roman", Georgia, serif;
+  --body:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.eyebrow b{color:var(--glow);font-weight:500}
+h1,h2,h3{font-weight:400;text-wrap:balance}
+h2{font-family:var(--display);font-size:clamp(30px,4vw,42px);line-height:1.1;margin-top:10px}
+.blue{color:var(--accent)}
+section{padding:88px 0 0}
+
+/* Nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(6,8,14,.82);backdrop-filter:blur(10px);border-bottom:1px solid transparent}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:22px;height:22px;filter:drop-shadow(0 0 6px var(--accent))}
+.brand span{font-weight:700;letter-spacing:.08em;font-size:15px}
+.brand small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.18em;color:var(--muted);font-weight:400}
+.links{display:flex;gap:28px;list-style:none}
+.links a{text-decoration:none;font-size:13.5px;color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;transition:transform .2s, box-shadow .2s, background .2s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 0 0 rgba(61,139,255,0)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(61,139,255,.45)}
+.btn-ghost{border:1px solid var(--accent);color:var(--glow);padding:9px 18px;font-size:13px}
+.btn-ghost:hover{background:var(--accent-soft)}
+.btn-link{color:var(--text);padding:13px 4px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--accent)}
+
+/* Hero */
+.hero{position:relative;padding:56px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;position:relative}
+.ghost-word{position:absolute;right:-2%;top:8%;font-family:var(--display);font-size:clamp(120px,17vw,230px);line-height:1;color:#fff;opacity:.025;pointer-events:none;letter-spacing:-.02em;white-space:nowrap}
+.hero h1{font-family:var(--display);font-size:clamp(52px,7.2vw,92px);line-height:.98;margin:22px 0 26px;letter-spacing:-.01em}
+.hero h1 em{font-style:italic;color:var(--accent);text-shadow:0 0 28px rgba(61,139,255,.35)}
+.lead{color:var(--muted);max-width:46ch;font-size:16.5px}
+.lead strong{color:var(--text);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin:34px 0 38px}
+.badges{display:flex;flex-wrap:wrap;gap:12px 26px}
+.badge{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted)}
+.badge svg{width:15px;height:15px;color:var(--accent);flex:none}
+.visual{position:relative;display:flex;justify-content:center;align-items:center;min-height:460px}
+.visual svg.shield{width:min(330px,80%);height:auto;overflow:visible}
+.neon{stroke:var(--glow);filter:url(#glow);animation:hum 6s ease-in-out infinite}
+@keyframes hum{0%,100%{opacity:1}46%{opacity:1}48%{opacity:.82}50%{opacity:1}}
+.pulse{stroke-dasharray:420;stroke-dashoffset:0;animation:trace 4.5s linear infinite}
+@keyframes trace{0%{stroke-dashoffset:840}100%{stroke-dashoffset:0}}
+.cable{position:absolute;left:50%;top:-56px;width:2px;height:120px;background:linear-gradient(var(--bg),var(--accent));transform:translateX(-50%);box-shadow:0 0 10px var(--accent)}
+.vert{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;gap:14px}
+.vert span{font-family:var(--mono);font-size:10.5px;letter-spacing:.3em;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg)}
+.vert i{width:1px;height:70px;background:linear-gradient(var(--line),var(--accent))}
+
+/* Expertise */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.head p{color:var(--muted);font-size:13.5px;max-width:34ch}
+.skills{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:44px}
+.skill{text-align:center;padding:24px 10px 20px;border-radius:14px;transition:background .25s}
+.skill:hover{background:var(--surface)}
+.skill svg{width:38px;height:38px;color:var(--accent);margin:0 auto 14px;filter:drop-shadow(0 0 8px rgba(61,139,255,.45))}
+.skill h3{font-size:14px;font-weight:600;line-height:1.35}
+.skill p{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45}
+
+/* Banner résultats */
+.banner{margin-top:64px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center;background:linear-gradient(110deg,var(--surface),#0a1324);border:1px solid var(--line);border-radius:18px;padding:34px 38px;position:relative;overflow:hidden}
+.banner::after{content:"";position:absolute;right:-120px;top:-120px;width:320px;height:320px;border-radius:50%;background:radial-gradient(rgba(61,139,255,.18),transparent 70%)}
+.banner .icon svg{width:64px;height:64px;color:var(--accent);filter:drop-shadow(0 0 14px var(--accent))}
+.banner h3{font-family:var(--display);font-size:30px;margin:6px 0 20px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;position:relative;z-index:1}
+.metric b{display:block;font-family:var(--display);font-size:clamp(26px,2.7vw,34px);font-weight:400;color:var(--glow);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.metric span{display:block;font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+
+/* Projets */
+.projects{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s, transform .25s}
+.card:hover{border-color:rgba(61,139,255,.55);transform:translateY(-3px)}
+.thumb{height:150px;background:#080c16;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+.thumb svg{width:100%;height:100%}
+.card-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--glow)}
+.card h3{font-size:16px;font-weight:600;line-height:1.3}
+.card p{font-size:13px;color:var(--muted);line-height:1.5}
+.result{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--text)}
+.result b{color:var(--glow);font-weight:600}
+
+/* Process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:44px}
+.step{position:relative;padding-right:14px}
+.step .n{display:flex;align-items:center;gap:16px}
+.step .n span{font-family:var(--display);font-size:34px;color:#3a4458;line-height:1}
+.step .n svg{width:28px;height:28px;color:var(--accent)}
+.step h3{font-size:14.5px;font-weight:600;margin:18px 0 6px}
+.step p{font-size:12.5px;color:var(--muted);line-height:1.5}
+.step:not(:last-child)::after{content:"→";position:absolute;right:8px;top:6px;color:#3a4458}
+
+/* Parcours */
+.about{display:grid;grid-template-columns:300px 1fr;gap:56px;margin-top:44px;align-items:start}
+.portrait{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.avatar svg{display:block;width:100%;height:auto;aspect-ratio:1}
+.portrait::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(6,8,14,.9)),linear-gradient(200deg,rgba(61,139,255,.25),transparent 45%)}
+.portrait figcaption{position:absolute;left:18px;bottom:16px;z-index:1;font-size:13px}
+.portrait figcaption small{display:block;font-family:var(--mono);font-size:10.5px;color:var(--glow);letter-spacing:.12em;text-transform:uppercase}
+.intro{font-size:17px;color:var(--text);max-width:60ch;margin-bottom:30px}
+.intro span{color:var(--muted)}
+.timeline{list-style:none;border-left:1px solid var(--line);margin-left:6px}
+.timeline li{position:relative;padding:0 0 26px 26px}
+.timeline li::before{content:"";position:absolute;left:-5px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:1.5px solid var(--accent)}
+.timeline li.now::before{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.timeline .when{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+.timeline h3{font-size:15.5px;font-weight:600;margin:2px 0 2px}
+.timeline h3 span{color:var(--muted);font-weight:500}
+.timeline p{font-size:13.5px;color:var(--muted);max-width:62ch}
+
+/* Stack + certifs */
+.grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;margin-top:40px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 26px 22px}
+.panel h3{font-size:12px;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.group{margin-bottom:16px}
+.group h4{font-size:13px;font-weight:600;margin-bottom:8px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:#c7cede;background:#0a0f19}
+.chip.hl{border-color:rgba(61,139,255,.5);color:var(--glow);background:var(--accent-soft)}
+.cert{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cert:last-child{border-bottom:0}
+.cert svg{width:22px;height:22px;color:var(--accent);flex:none;margin-top:2px}
+.cert b{font-size:14px;font-weight:600;display:block}
+.cert span{font-size:12.5px;color:var(--muted)}
+.status{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+.ok{background:rgba(52,199,123,.12);color:#5fd69a}
+.wip{background:rgba(255,184,77,.12);color:#ffc773}
+
+/* Contact */
+.contact{margin:96px 0 0;text-align:left;display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center;padding:46px;border-radius:20px;border:1px solid rgba(61,139,255,.35);background:radial-gradient(circle at 85% 30%,rgba(61,139,255,.16),transparent 55%),var(--surface)}
+.contact h2{font-size:clamp(32px,4.4vw,48px)}
+.contact p{color:var(--muted);margin-top:12px;max-width:44ch}
+.contact-list{display:flex;flex-direction:column;gap:12px}
+.contact-list a,.contact-list div{display:flex;align-items:center;gap:12px;padding:14px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;background:#0a0f19;font-size:14px;transition:border-color .2s}
+.contact-list a:hover{border-color:var(--accent)}
+.contact-list svg{width:18px;height:18px;color:var(--accent);flex:none}
+.contact-list small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+footer{padding:44px 0 36px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+.thm{margin:14px 0 4px;padding:16px 18px;border-radius:12px;border:1px solid rgba(61,139,255,.35);background:linear-gradient(120deg,var(--accent-soft),transparent)}
+.thm-top{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.thm-top b{font-family:var(--display);font-size:38px;font-weight:400;color:var(--glow);line-height:1}
+.thm-top span{font-size:12.5px;color:var(--muted)}
+.thm-paths{display:grid;gap:8px;margin-top:14px}
+.thm-paths span{position:relative;font-size:11.5px;font-family:var(--mono);color:#c7cede;padding-top:9px}
+.thm-paths span::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:3px;background:var(--line)}
+.thm-paths i{position:absolute;left:0;top:0;height:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.thm-paths .wip-bar i{background:#ffc773;box-shadow:none}
+/* Responsive */
+@media (max-width:1000px){
+  .links{display:none}
+  .skills{grid-template-columns:repeat(3,1fr)}
+  .projects{grid-template-columns:repeat(2,1fr)}
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr);row-gap:34px}
+  .step::after{display:none}
+}
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  .visual{min-height:300px;order:-1}
+  .visual svg.shield{width:220px}
+  .vert,.cable{display:none}
+  .banner{grid-template-columns:1fr;padding:28px 24px}
+  .about{grid-template-columns:1fr}
+  .portrait{max-width:280px}
+  .grid2{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr;padding:30px 24px}
+  section{padding-top:68px}
+}
+@media (max-width:460px){
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .projects,.steps{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}
+  nav .btn-ghost{display:none}
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b1"/>
+      <feGaussianBlur stdDeviation="14" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8 12.3 2.7 2.7L16.2 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Navigation principale">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><use href="#i-shield"/></svg>
+      <span>B. BRUNELLIÈRE<small>ANALYSTE SOC N2/N3</small></span>
+    </a>
+    <ul class="links">
+      <li><a href="#expertise">Expertise</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#methode">Méthode</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#stack">Stack</a></li>
+    </ul>
+    <a class="btn btn-ghost" href="#contact">Me contacter</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="ghost-word" aria-hidden="true">DEFENSE</div>
+    <div>
+      <p class="eyebrow">SOC N2/N3 <span aria-hidden="true">/</span> DFIR <span aria-hidden="true">/</span> Automatisation</p>
+      <h1>Détecter.<br><em>Investiguer.</em><br>Automatiser.</h1>
+      <p class="lead">Analyste SOC chez <strong>Pierre Fabre</strong>, je construis les outils qui font gagner des heures au SOC : forensics automatisée, playbooks SOAR et une plateforme centralisée pour un <strong>SOC augmenté</strong>.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#projets">Voir mes projets <span aria-hidden="true">→</span></a>
+        <a class="btn btn-link" href="#contact">Disponible janvier 2027</a>
+      </div>
+      <div class="badges">
+        <span class="badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Certified Sekoia.io Security Analyst</span>
+        <span class="badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Ingénieur ESAIP</span>
+        <span class="badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Mastère Cybersécurité ISCOD</span>
+        <span class="badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Top 4 % TryHackMe</span>
+        <span class="badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Castres · mobilité France</span>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="cable"></div>
+      <svg class="shield" viewBox="0 0 300 360">
+        <path class="neon" d="M150 18 34 62v92c0 78 50 146 116 170 66-24 116-92 116-170V62L150 18Z" fill="none" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M150 48 60 82v72c0 62 38 116 90 136 52-20 90-74 90-136V82L150 48Z" fill="rgba(61,139,255,.05)" stroke="rgba(111,178,255,.22)" stroke-width="1.5"/>
+        <path class="neon pulse" d="M70 182h44l14-34 20 70 18-52 12 16h52" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="vert"><span>DÉTECTER</span><span>INVESTIGUER</span><span>AUTOMATISER</span><i></i></div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="expertise">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">Expertise</p><h2>Ce que j'apporte à un SOC</h2></div>
+      <p>Du run quotidien à l'outillage : traiter les alertes, puis faire en sorte que la prochaine soit traitée plus vite.</p>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6"/></svg>
+        <h3>Réponse à incident</h3><p>De la qualification à la remédiation</p>
+      </div>
+      <div class="skill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
+        <h3>Threat hunting</h3><p>KQL, SOL, MITRE ATT&amp;CK</p>
+      </div>
+      <div class="skill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/><path d="m14 16 2 2 3-4"/></svg>
+        <h3>DFIR</h3><p>KAPE, Volatility 3, artefacts</p>
+      </div>
+      <div class="skill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8.3M18 8l-5 8.3"/></svg>
+        <h3>Automatisation SOAR</h3><p>Playbooks, enrichissement</p>
+      </div>
+      <div class="skill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/><path d="M10 14.5 12 9.5l2 5M10.7 13h2.6"/></svg>
+        <h3>IA appliquée au SOC</h3><p>LLM, agents, MCP</p>
+      </div>
+      <div class="skill">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m3 7 5-3 6 4 6-4"/></svg>
+        <h3>Gestion de projet</h3><p>Onboarding de logs, outils internes</p>
+      </div>
+    </div>
+
+    <div class="banner">
+      <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44a22 22 0 1 1 44 0"/><path d="M32 44 44 26"/><circle cx="32" cy="44" r="3.5"/><path d="M15 31l3 2M49 31l-3 2M32 18v4M22 22l2 3M42 22l-2 3"/></svg></div>
+      <div>
+        <p class="eyebrow"><b>Résultats mesurés</b> · Pierre Fabre, 2025–2026</p>
+        <h3>Moins de bruit, des réponses plus rapides.</h3>
+        <div class="metrics">
+          <div class="metric"><b>−60 %</b><span>de faux positifs après optimisation des règles et playbooks</span></div>
+          <div class="metric"><b>24 h → 10 min</b><span>pour l'analyse d'un incident</span></div>
+          <div class="metric"><b>7 j → 24 h</b><span>pour une investigation forensics</span></div>
+          <div class="metric"><b>10 min</b><span>pour générer un rapport DFIR</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">Projets</p><h2>Ce que j'ai construit</h2></div>
+      <p>Réalisés au SOC de Pierre Fabre. Les détails internes restent internes : je les raconte volontiers en entretien.</p>
+    </div>
+    <div class="projects">
+      <article class="card">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice">
+            <rect x="16" y="16" width="64" height="118" rx="6" fill="#0f1626" stroke="#1d2840"/>
+            <rect x="26" y="30" width="40" height="5" rx="2.5" fill="#3d8bff"/><rect x="26" y="44" width="32" height="4" rx="2" fill="#2a3550"/><rect x="26" y="56" width="36" height="4" rx="2" fill="#2a3550"/><rect x="26" y="68" width="28" height="4" rx="2" fill="#2a3550"/>
+            <rect x="90" y="16" width="80" height="50" rx="6" fill="#0f1626" stroke="#1d2840"/><rect x="180" y="16" width="84" height="50" rx="6" fill="#0f1626" stroke="#1d2840"/>
+            <text x="100" y="48" font-family="Instrument Serif,serif" font-size="22" fill="#6fb2ff">-60%</text>
+            <path d="M190 54l12-10 10 6 14-16 12 8 14-12" fill="none" stroke="#3d8bff" stroke-width="2" stroke-linecap="round"/>
+            <rect x="90" y="76" width="174" height="58" rx="6" fill="#0f1626" stroke="#1d2840"/>
+            <g fill="#3d8bff"><rect x="102" y="112" width="12" height="14" rx="2"/><rect x="120" y="100" width="12" height="26" rx="2" opacity=".75"/><rect x="138" y="106" width="12" height="20" rx="2" opacity=".6"/><rect x="156" y="92" width="12" height="34" rx="2"/><rect x="174" y="104" width="12" height="22" rx="2" opacity=".6"/><rect x="192" y="98" width="12" height="28" rx="2" opacity=".8"/><rect x="210" y="110" width="12" height="16" rx="2" opacity=".5"/><rect x="228" y="96" width="12" height="30" rx="2"/></g>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">Contribution en équipe · Next.js</span>
+          <h3>SOC Unified Platform</h3>
+          <p>Une plateforme interne qui centralise l'activité du SOC : tour de contrôle augmentée par l'IA, VOC, automatisation N1/N2/N3 et de nombreux autres modules.</p>
+          <p class="result">Le socle de mon mémoire sur le <b>SOC augmenté</b></p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" font-family="JetBrains Mono,monospace" font-size="9.5">
+            <rect x="16" y="16" width="248" height="118" rx="6" fill="#0b101c" stroke="#1d2840"/>
+            <circle cx="30" cy="28" r="3" fill="#2a3550"/><circle cx="40" cy="28" r="3" fill="#2a3550"/><circle cx="50" cy="28" r="3" fill="#2a3550"/>
+            <text x="28" y="52" fill="#6fb2ff">$ toolkit collect --triage</text>
+            <text x="28" y="68" fill="#8b95ab">[+] KAPE targets ........ ok</text>
+            <text x="28" y="84" fill="#8b95ab">[+] memory dump ......... ok</text>
+            <text x="28" y="100" fill="#8b95ab">[+] volatility3 plugins . ok</text>
+            <text x="28" y="118" fill="#5fd69a">[✓] rapport DFIR généré</text>
+            <rect x="160" y="110" width="7" height="11" fill="#3d8bff"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">DFIR · KAPE, Volatility 3</span>
+          <h3>Toolkit de forensics automatisé</h3>
+          <p>Une collecte et une analyse clé en main, utilisées par les équipes SI du groupe à l'international.</p>
+          <p class="result">Investigation : <b>7 j → 24 h</b>, rapport en <b>10 min</b></p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" font-family="Manrope,sans-serif" font-size="9">
+            <g fill="#0f1626" stroke="#1d2840"><rect x="16" y="58" width="56" height="34" rx="6"/><rect x="112" y="20" width="56" height="34" rx="6"/><rect x="112" y="96" width="56" height="34" rx="6"/><rect x="208" y="58" width="56" height="34" rx="6"/></g>
+            <g fill="none" stroke="#3d8bff" stroke-width="1.6"><path d="M72 75h20q10 0 10-10V47q0-10 10-10"/><path d="M72 75h20q10 0 10 10v18q0 10 10 10"/><path d="M168 37h10q10 0 10 10v18q0 10 10 10h10"/><path d="M168 113h10q10 0 10-10V85q0-10 10-10"/></g>
+            <g fill="#c7cede" text-anchor="middle"><text x="44" y="78">Alerte</text><text x="140" y="40">Enrichir</text><text x="140" y="116">Contenir</text><text x="236" y="78">Clôturer</text></g>
+            <circle cx="102" cy="56" r="3" fill="#6fb2ff"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">SOAR · Sigma, SOL</span>
+          <h3>Playbooks et règles de détection</h3>
+          <p>Des playbooks d'automatisation et un réglage des règles pour fiabiliser et accélérer le traitement des alertes.</p>
+          <p class="result"><b>−60 %</b> de faux positifs, analyse <b>24 h → 10 min</b></p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" font-family="JetBrains Mono,monospace" font-size="8.5">
+            <g fill="#0f1626" stroke="#1d2840"><rect x="16" y="22" width="70" height="22" rx="5"/><rect x="16" y="64" width="70" height="22" rx="5"/><rect x="16" y="106" width="70" height="22" rx="5"/></g>
+            <g fill="#8b95ab"><text x="26" y="36">firewall</text><text x="26" y="78">proxy</text><text x="26" y="120">cloud</text></g>
+            <g fill="none" stroke="#3d8bff" stroke-width="1.5" stroke-dasharray="3 4"><path d="M86 33q60 0 90 42"/><path d="M86 75h90"/><path d="M86 117q60 0 90-42"/></g>
+            <circle cx="214" cy="75" r="34" fill="rgba(61,139,255,.08)" stroke="#3d8bff" stroke-width="1.5"/>
+            <text x="214" y="72" text-anchor="middle" fill="#6fb2ff" font-size="9">SIEM</text><text x="214" y="85" text-anchor="middle" fill="#8b95ab" font-size="7.5">normalisé</text>
+          </svg>
+        </div>
+        <div class="card-body">
+          <span class="tag">Chef de projet · Sekoia.io</span>
+          <h3>Onboarding de sources de logs</h3>
+          <p>Cadrage, intégration dans le SIEM et suivi avec les équipes concernées pour étendre la couverture de détection.</p>
+          <p class="result">Plus de visibilité, <b>moins d'angles morts</b></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <p class="eyebrow">Méthode</p>
+    <h2>Comment je traite un incident</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="n"><span>01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></div>
+        <h3>Détecter</h3><p>Alertes EDR/XDR et SIEM, hunting proactif en KQL et SOL.</p>
+      </div>
+      <div class="step">
+        <div class="n"><span>02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4L4 5Z"/></svg></div>
+        <h3>Qualifier</h3><p>Faux positif ou vraie menace : contexte, enrichissement CTI, sévérité.</p>
+      </div>
+      <div class="step">
+        <div class="n"><span>03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></div>
+        <h3>Investiguer et remédier</h3><p>Forensics, chronologie, confinement et remédiation avec les équipes.</p>
+      </div>
+      <div class="step">
+        <div class="n"><span>04</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg></div>
+        <h3>Capitaliser</h3><p>Une règle, un playbook ou une fiche réflexe pour que le suivant aille plus vite.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours">
+  <div class="wrap">
+    <p class="eyebrow">Parcours</p>
+    <h2>Du conseil au terrain opérationnel</h2>
+    <div class="about">
+      <figure class="portrait">
+        <div class="avatar" role="img" aria-label="Emplacement de la photo de Benjamin Brunellière">
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <defs><radialGradient id="av" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#12203a"/><stop offset="1" stop-color="#080c16"/></radialGradient></defs>
+            <rect width="300" height="300" fill="url(#av)"/>
+            <g fill="none" stroke="#1a2333" stroke-width="1"><path d="M0 75h300M0 150h300M0 225h300M75 0v300M150 0v300M225 0v300"/></g>
+            <circle cx="150" cy="118" r="46" fill="#121b2d" stroke="rgba(111,178,255,.35)" stroke-width="1.5"/>
+            <path d="M62 300c6-58 44-92 88-92s82 34 88 92" fill="#121b2d" stroke="rgba(111,178,255,.35)" stroke-width="1.5"/>
+            <text x="150" y="129" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="34" fill="#6fb2ff">BB</text>
+          </svg>
+        </div>
+        <figcaption><small>Castres · Occitanie</small>Benjamin Brunellière</figcaption>
+      </figure>
+      <div>
+        <p class="intro">Ingénieur en réseaux et cybersécurité, j'ai choisi le SOC pour vivre la sécurité au quotidien. <span>Mon objectif : garder une base technique solide tout en apprenant à structurer et faire évoluer un SOC.</span></p>
+        <ol class="timeline">
+          <li class="now">
+            <p class="when">sept. 2025 – déc. 2026</p>
+            <h3>Analyste SOC N2/N3 <span>· Pierre Fabre, Castres</span></h3>
+            <p>Alternance. Incidents majeurs pilotés en équipe, 2 pentests détectés et traités côté SOC, toolkit forensics, playbooks SOAR, onboarding de logs.</p>
+          </li>
+          <li>
+            <p class="when">2025 – 2026</p>
+            <h3>Mastère Manager de la Cybersécurité <span>· ISCOD</span></h3>
+            <p>Mémoire : unifier et automatiser les processus SOC par une plateforme centralisée, vers un SOC augmenté (outils fragmentés, faux positifs, NIS2).</p>
+          </li>
+          <li>
+            <p class="when">avr. – sept. 2024</p>
+            <h3>Consultant cybersécurité <span>· Wavestone, Marseille</span></h3>
+            <p>Stratégies Zero Trust et ZTNA, analyse des impacts sur les accès, les réseaux et les opérations.</p>
+          </li>
+          <li>
+            <p class="when">janv. – mars 2024</p>
+            <h3>Chercheur en cybersécurité <span>· Framatome, Erlangen</span></h3>
+            <p>Interface sécurisée (Node.js, MongoDB) conforme ISO 27002 et 27019, durcissement et tests de vulnérabilités.</p>
+          </li>
+          <li>
+            <p class="when">2019 – 2024</p>
+            <h3>Diplôme d'ingénieur, option cybersécurité <span>· ESAIP</span></h3>
+            <p>Semestres à Santiago (Chili) et Budapest (Hongrie).</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <p class="eyebrow">Stack et certifications</p>
+    <h2>Les outils que j'utilise au quotidien</h2>
+    <div class="grid2">
+      <div class="panel">
+        <h3>Technologies</h3>
+        <div class="group"><h4>Détection et réponse</h4><div class="chips"><span class="chip hl">Defender for Endpoint</span><span class="chip hl">Defender XDR</span><span class="chip">Defender for Office 365</span><span class="chip hl">Cortex XDR</span><span class="chip hl">Sekoia.io</span><span class="chip">Entra ID</span><span class="chip">Azure</span></div></div>
+        <div class="group"><h4>Détection et hunting</h4><div class="chips"><span class="chip hl">KQL</span><span class="chip hl">SOL</span><span class="chip">Sigma</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">Pyramid of Pain</span><span class="chip">Yara</span><span class="chip">OpenCTI</span></div></div>
+        <div class="group"><h4>DFIR</h4><div class="chips"><span class="chip hl">KAPE</span><span class="chip hl">Volatility 3</span><span class="chip">Artefacts système</span></div></div>
+        <div class="group"><h4>Automatisation, IA et dev</h4><div class="chips"><span class="chip hl">Playbooks SOAR</span><span class="chip">LLM et agents IA</span><span class="chip">MCP</span><span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Next.js</span><span class="chip">Linux</span><span class="chip">Windows</span></div></div>
+        <div class="group" style="margin-bottom:0"><h4>Référentiels</h4><div class="chips"><span class="chip">NIS2</span><span class="chip">ISO 27001/27002/27035</span><span class="chip">EBIOS RM</span><span class="chip">MITRE ATLAS</span><span class="chip">D3FEND</span><span class="chip">OWASP Top 10 LLM</span></div></div>
+      </div>
+      <div class="panel">
+        <h3>Certifications et formations</h3>
+        <div class="cert"><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b>Certified Sekoia.io Security Analyst (301) <span class="status ok">Obtenue</span></b><span>Après les parcours 101, 201 (formats personnalisés) et 202 (playbooks)</span></div></div>
+        <div class="thm">
+          <div class="thm-top"><b>Top 4 %</b><span>des utilisateurs TryHackMe dans le monde</span></div>
+        </div>
+        <div class="cert"><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>TryHackMe SOC Level 1 <span class="status ok">Terminé</span></b><span>Parcours analyste SOC</span></div></div>
+        <div class="cert"><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>TryHackMe SOC Level 2 <span class="status wip">En cours</span></b><span>Détection avancée et investigation</span></div></div>
+        <div class="cert"><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>TryHackMe AI Security <span class="status wip">En cours</span></b><span>Sécurité des systèmes d'IA</span></div></div>
+        <div class="cert"><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Langues</b><span>Français natif · Anglais B2 (TOEIC 810) · Espagnol B1</span></div></div>
+      </div>
+    </div>
+
+    <div class="contact" id="contact">
+      <div>
+        <p class="eyebrow"><b>Disponible janvier 2027</b> · CDI, mission ou ESN</p>
+        <h2>Parlons de votre <span class="blue">SOC</span>.</h2>
+        <p>Je cherche un poste d'analyste SOC N2/N3, de détection ou d'automatisation. Mobilité France, télétravail possible.</p>
+      </div>
+      <div class="contact-list">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span><small>E-mail</small>benjamin.brunelliere@gmail.com</span></div>
+        <a href="https://www.linkedin.com/in/benjamin-brunelliere-6a0b26194/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span><small>LinkedIn</small>benjamin-brunelliere</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <footer><span>© 2026 Benjamin Brunellière</span><span>Analyste SOC N2/N3 · SOC augmenté · DFIR · Automatisation</span></footer>
+</div>
+</body>
+</html>
