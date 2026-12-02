@@ -1,13 +1,12 @@
 <!DOCTYPE html>
-<html lang="fr">
-<head>
+<html lang="fr"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Benjamin Brunellière · Analyste SOC</title>
+<title>Benjamin Brunelliere · Analyste SOC</title>
 <meta name="description" content="Analyste SOC N2/N3 : réponse à incident, DFIR, automatisation SOAR et IA pour un SOC augmenté.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Manrope:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 /* Layout : nuit bleue, titre serif à gauche, bouclier néon à droite, sections en rangées sobres séparées par des sur-titres monospace. */
 :root{
@@ -197,6 +196,12 @@ footer{padding:44px 0 36px;color:var(--muted);font-size:12px;display:flex;justif
   body{font-size:18px}
   .lead{font-size:19.5px}
 }
+.nav-right{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#0a0f19}
+.lang button{all:unset;cursor:pointer;font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;padding:5px 10px;border-radius:999px;color:var(--muted);transition:background .2s,color .2s}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.lang button:hover:not([aria-pressed="true"]){color:var(--text)}
+.lang button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 /* Responsive */
 @media (max-width:1000px){
   .links{display:none}
@@ -231,59 +236,59 @@ footer{padding:44px 0 36px;color:var(--muted);font-size:12px;display:flex;justif
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="4" result="b1"/>
-      <feGaussianBlur stdDeviation="14" result="b2"/>
-      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
+      <feGaussianBlur stdDeviation="4" result="b1"></feGaussianBlur>
+      <feGaussianBlur stdDeviation="14" result="b2"></feGaussianBlur>
+      <feMerge><feMergeNode in="b2"></feMergeNode><feMergeNode in="b1"></feMergeNode><feMergeNode in="SourceGraphic"></feMergeNode></feMerge>
     </filter>
-    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8 12.3 2.7 2.7L16.2 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.5v6c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10v-6L12 2.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"></circle><path d="m8 12.3 2.7 2.7L16.2 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></symbol>
   </defs>
 </svg>
 
 <nav aria-label="Navigation principale">
   <div class="wrap">
     <a class="brand" href="#top">
-      <svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><use href="#i-shield"/></svg>
-      <span>B. BRUNELLIÈRE<small>ANALYSTE SOC N2/N3</small></span>
+      <svg viewBox="0 0 24 24" aria-hidden="true" style="color:var(--accent)"><use href="#i-shield"></use></svg>
+      <span data-k="t1">B. BRUNELLIERE<small>ANALYSTE SOC N2/N3</small></span>
     </a>
     <ul class="links">
-      <li><a href="#expertise">Expertise</a></li>
-      <li><a href="#projets">Projets</a></li>
-      <li><a href="#methode">Méthode</a></li>
-      <li><a href="#parcours">Parcours</a></li>
-      <li><a href="#stack">Stack</a></li>
+      <li><a href="#expertise" data-k="t2">Expertise</a></li>
+      <li><a href="#projets" data-k="t3">Projets</a></li>
+      <li><a href="#methode" data-k="t4">Méthode</a></li>
+      <li><a href="#parcours" data-k="t5">Parcours</a></li>
+      <li><a href="#stack" data-k="t6">Stack</a></li>
     </ul>
-    <a class="btn btn-ghost" href="#contact">Me contacter</a>
+    <div class="nav-right"><div class="lang" role="group" aria-label="Langue / Language"><button type="button" id="lang-fr" data-lang="fr" aria-pressed="true">FR</button><button type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button></div><a class="btn btn-ghost" href="#contact" data-k="t7">Me contacter</a></div>
   </div>
 </nav>
 
 <header class="hero" id="top">
   <div class="wrap">
-    <div class="ghost-word" aria-hidden="true">DEFENSE</div>
+    <div class="ghost-word" aria-hidden="true" data-k="t8">DEFENSE</div>
     <div>
-      <p class="eyebrow">SOC N2/N3 <span aria-hidden="true">/</span> DFIR <span aria-hidden="true">/</span> Automatisation</p>
-      <h1>Détecter.<br><em>Investiguer.</em><br>Automatiser.</h1>
-      <p class="lead">Analyste SOC chez <strong>Pierre Fabre</strong>, je construis les outils qui font gagner des heures au SOC : forensics automatisée, playbooks SOAR et une plateforme centralisée pour un <strong>SOC augmenté</strong>.</p>
+      <p class="eyebrow" data-k="t9">SOC N2/N3 <span aria-hidden="true">/</span> DFIR <span aria-hidden="true">/</span> Automatisation</p>
+      <h1 data-k="t10">Détecter.<br><em>Investiguer.</em><br>Automatiser.</h1>
+      <p class="lead" data-k="t11">Analyste SOC chez <strong>Pierre Fabre</strong>, je construis les outils qui font gagner des heures au SOC : forensics automatisée, playbooks SOAR et une plateforme centralisée pour un <strong>SOC augmenté</strong>.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#projets">Voir mes projets <span aria-hidden="true">→</span></a>
-        <a class="btn btn-link" href="#contact">Disponible janvier 2027</a>
+        <a class="btn btn-primary" href="#projets" data-k="t12">Voir mes projets <span aria-hidden="true">→</span></a>
+        <a class="btn btn-link" href="#contact" data-k="t13">Disponible janvier 2027</a>
       </div>
       <div class="badges">
-        <span class="badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Certified Sekoia.io Security Analyst</span>
-        <span class="badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Ingénieur ESAIP</span>
-        <span class="badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Mastère Cybersécurité ISCOD</span>
-        <span class="badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Top 4 % TryHackMe</span>
-        <span class="badge"><svg aria-hidden="true"><use href="#i-check"/></svg>Castres · mobilité France</span>
+        <span class="badge" data-k="t14"><svg aria-hidden="true"><use href="#i-check"></use></svg>Certified Sekoia.io Security Analyst</span>
+        <span class="badge" data-k="t15"><svg aria-hidden="true"><use href="#i-check"></use></svg>Ingénieur ESAIP</span>
+        <span class="badge" data-k="t16"><svg aria-hidden="true"><use href="#i-check"></use></svg>Mastère Cybersécurité ISCOD</span>
+        <span class="badge" data-k="t17"><svg aria-hidden="true"><use href="#i-check"></use></svg>Top 4 % TryHackMe</span>
+        <span class="badge" data-k="t18"><svg aria-hidden="true"><use href="#i-check"></use></svg>Castres · mobilité France</span>
       </div>
     </div>
     <div class="visual" aria-hidden="true">
       <div class="cable"></div>
       <svg class="shield" viewBox="0 0 300 360">
-        <path class="neon" d="M150 18 34 62v92c0 78 50 146 116 170 66-24 116-92 116-170V62L150 18Z" fill="none" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M150 48 60 82v72c0 62 38 116 90 136 52-20 90-74 90-136V82L150 48Z" fill="rgba(61,139,255,.05)" stroke="rgba(111,178,255,.22)" stroke-width="1.5"/>
-        <path class="neon pulse" d="M70 182h44l14-34 20 70 18-52 12 16h52" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path class="neon" d="M150 18 34 62v92c0 78 50 146 116 170 66-24 116-92 116-170V62L150 18Z" fill="none" stroke-width="5" stroke-linejoin="round"></path>
+        <path d="M150 48 60 82v72c0 62 38 116 90 136 52-20 90-74 90-136V82L150 48Z" fill="rgba(61,139,255,.05)" stroke="rgba(111,178,255,.22)" stroke-width="1.5"></path>
+        <path class="neon pulse" d="M70 182h44l14-34 20 70 18-52 12 16h52" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>
       </svg>
-      <div class="vert"><span>DÉTECTER</span><span>INVESTIGUER</span><span>AUTOMATISER</span><i></i></div>
+      <div class="vert"><span data-k="t19">DÉTECTER</span><span data-k="t20">INVESTIGUER</span><span data-k="t21">AUTOMATISER</span><i></i></div>
     </div>
   </div>
 </header>
@@ -292,46 +297,46 @@ footer{padding:44px 0 36px;color:var(--muted);font-size:12px;display:flex;justif
 <section id="expertise">
   <div class="wrap">
     <div class="head">
-      <div><p class="eyebrow">Expertise</p><h2>Ce que j'apporte à un SOC</h2></div>
-      <p>Du run quotidien à l'outillage : traiter les alertes, puis faire en sorte que la prochaine soit traitée plus vite.</p>
+      <div><p class="eyebrow" data-k="t22">Expertise</p><h2 data-k="t23">Ce que j'apporte à un SOC</h2></div>
+      <p data-k="t24">Du run quotidien à l'outillage : traiter les alertes, puis faire en sorte que la prochaine soit traitée plus vite.</p>
     </div>
     <div class="skills">
       <div class="skill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.6"/></svg>
-        <h3>Réponse à incident</h3><p>De la qualification à la remédiation</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"></path><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="1.6"></circle></svg>
+        <h3 data-k="t25">Réponse à incident</h3><p data-k="t26">De la qualification à la remédiation</p>
       </div>
       <div class="skill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
-        <h3>Threat hunting</h3><p>KQL, SOL, MITRE ATT&amp;CK</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5M7.5 10.5h6M10.5 7.5v6"></path></svg>
+        <h3 data-k="t27">Threat hunting</h3><p data-k="t28">KQL, SOL, MITRE ATT&amp;CK</p>
       </div>
       <div class="skill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h5M8 16h3"/><path d="m14 16 2 2 3-4"/></svg>
-        <h3>DFIR</h3><p>KAPE, Volatility 3, artefacts</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h5M8 16h3"></path><path d="m14 16 2 2 3-4"></path></svg>
+        <h3 data-k="t29">DFIR</h3><p data-k="t30">KAPE, Volatility 3, artefacts</p>
       </div>
       <div class="skill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="12" cy="18" r="2"/><path d="M7 6h10M6 8l5 8.3M18 8l-5 8.3"/></svg>
-        <h3>Automatisation SOAR</h3><p>Playbooks, enrichissement</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"></circle><circle cx="19" cy="6" r="2"></circle><circle cx="12" cy="18" r="2"></circle><path d="M7 6h10M6 8l5 8.3M18 8l-5 8.3"></path></svg>
+        <h3 data-k="t31">Automatisation SOAR</h3><p data-k="t32">Playbooks, enrichissement</p>
       </div>
       <div class="skill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"/><path d="M10 14.5 12 9.5l2 5M10.7 13h2.6"/></svg>
-        <h3>IA appliquée au SOC</h3><p>LLM, agents, MCP</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5"></rect><path d="M9 2.5v3M15 2.5v3M9 18.5v3M15 18.5v3M2.5 9h3M2.5 15h3M18.5 9h3M18.5 15h3"></path><path d="M10 14.5 12 9.5l2 5M10.7 13h2.6"></path></svg>
+        <h3 data-k="t33">IA appliquée au SOC</h3><p data-k="t34">LLM, agents, MCP</p>
       </div>
       <div class="skill">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/><path d="m3 7 5-3 6 4 6-4"/></svg>
-        <h3>Gestion de projet</h3><p>Onboarding de logs, outils internes</p>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path><path d="m3 7 5-3 6 4 6-4"></path></svg>
+        <h3 data-k="t35">Gestion de projet</h3><p data-k="t36">Onboarding de logs, outils internes</p>
       </div>
     </div>
 
     <div class="banner">
-      <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44a22 22 0 1 1 44 0"/><path d="M32 44 44 26"/><circle cx="32" cy="44" r="3.5"/><path d="M15 31l3 2M49 31l-3 2M32 18v4M22 22l2 3M42 22l-2 3"/></svg></div>
+      <div class="icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 44a22 22 0 1 1 44 0"></path><path d="M32 44 44 26"></path><circle cx="32" cy="44" r="3.5"></circle><path d="M15 31l3 2M49 31l-3 2M32 18v4M22 22l2 3M42 22l-2 3"></path></svg></div>
       <div>
-        <p class="eyebrow"><b>Résultats mesurés</b> · Pierre Fabre, 2025–2026</p>
-        <h3>Moins de bruit, des réponses plus rapides.</h3>
+        <p class="eyebrow" data-k="t37"><b>Résultats mesurés</b> · Pierre Fabre, 2025–2026</p>
+        <h3 data-k="t38">Moins de bruit, des réponses plus rapides.</h3>
         <div class="metrics">
-          <div class="metric"><b>−60 %</b><span>de faux positifs après optimisation des règles et playbooks</span></div>
-          <div class="metric"><b>24 h → 10 min</b><span>pour l'analyse d'un incident</span></div>
-          <div class="metric"><b>7 j → 24 h</b><span>pour une investigation forensics</span></div>
-          <div class="metric"><b>10 min</b><span>pour générer un rapport DFIR</span></div>
+          <div class="metric"><b data-k="t39">−60 %</b><span data-k="t40">de faux positifs après optimisation des règles et playbooks</span></div>
+          <div class="metric"><b data-k="t41">24 h → 10 min</b><span data-k="t42">pour l'analyse d'un incident</span></div>
+          <div class="metric"><b data-k="t43">7 j → 24 h</b><span data-k="t44">pour une investigation forensics</span></div>
+          <div class="metric"><b data-k="t45">10 min</b><span data-k="t46">pour générer un rapport DFIR</span></div>
         </div>
       </div>
     </div>
@@ -341,80 +346,80 @@ footer{padding:44px 0 36px;color:var(--muted);font-size:12px;display:flex;justif
 <section id="projets">
   <div class="wrap">
     <div class="head">
-      <div><p class="eyebrow">Projets</p><h2>Ce que j'ai construit</h2></div>
-      <p>Réalisés au SOC de Pierre Fabre. Les détails internes restent internes : je les raconte volontiers en entretien.</p>
+      <div><p class="eyebrow" data-k="t47">Projets</p><h2 data-k="t48">Ce que j'ai construit</h2></div>
+      <p data-k="t49">Réalisés au SOC de Pierre Fabre. Les détails internes restent internes : je les raconte volontiers en entretien.</p>
     </div>
     <div class="projects">
       <article class="card">
         <div class="thumb" aria-hidden="true">
           <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice">
-            <rect x="16" y="16" width="64" height="118" rx="6" fill="#0f1626" stroke="#1d2840"/>
-            <rect x="26" y="30" width="40" height="5" rx="2.5" fill="#3d8bff"/><rect x="26" y="44" width="32" height="4" rx="2" fill="#2a3550"/><rect x="26" y="56" width="36" height="4" rx="2" fill="#2a3550"/><rect x="26" y="68" width="28" height="4" rx="2" fill="#2a3550"/>
-            <rect x="90" y="16" width="80" height="50" rx="6" fill="#0f1626" stroke="#1d2840"/><rect x="180" y="16" width="84" height="50" rx="6" fill="#0f1626" stroke="#1d2840"/>
-            <text x="100" y="48" font-family="Instrument Serif,serif" font-size="22" fill="#6fb2ff">-60%</text>
-            <path d="M190 54l12-10 10 6 14-16 12 8 14-12" fill="none" stroke="#3d8bff" stroke-width="2" stroke-linecap="round"/>
-            <rect x="90" y="76" width="174" height="58" rx="6" fill="#0f1626" stroke="#1d2840"/>
-            <g fill="#3d8bff"><rect x="102" y="112" width="12" height="14" rx="2"/><rect x="120" y="100" width="12" height="26" rx="2" opacity=".75"/><rect x="138" y="106" width="12" height="20" rx="2" opacity=".6"/><rect x="156" y="92" width="12" height="34" rx="2"/><rect x="174" y="104" width="12" height="22" rx="2" opacity=".6"/><rect x="192" y="98" width="12" height="28" rx="2" opacity=".8"/><rect x="210" y="110" width="12" height="16" rx="2" opacity=".5"/><rect x="228" y="96" width="12" height="30" rx="2"/></g>
+            <rect x="16" y="16" width="64" height="118" rx="6" fill="#0f1626" stroke="#1d2840"></rect>
+            <rect x="26" y="30" width="40" height="5" rx="2.5" fill="#3d8bff"></rect><rect x="26" y="44" width="32" height="4" rx="2" fill="#2a3550"></rect><rect x="26" y="56" width="36" height="4" rx="2" fill="#2a3550"></rect><rect x="26" y="68" width="28" height="4" rx="2" fill="#2a3550"></rect>
+            <rect x="90" y="16" width="80" height="50" rx="6" fill="#0f1626" stroke="#1d2840"></rect><rect x="180" y="16" width="84" height="50" rx="6" fill="#0f1626" stroke="#1d2840"></rect>
+            <text x="100" y="48" font-family="Instrument Serif,serif" font-size="22" fill="#6fb2ff" data-k="t50">-60%</text>
+            <path d="M190 54l12-10 10 6 14-16 12 8 14-12" fill="none" stroke="#3d8bff" stroke-width="2" stroke-linecap="round"></path>
+            <rect x="90" y="76" width="174" height="58" rx="6" fill="#0f1626" stroke="#1d2840"></rect>
+            <g fill="#3d8bff"><rect x="102" y="112" width="12" height="14" rx="2"></rect><rect x="120" y="100" width="12" height="26" rx="2" opacity=".75"></rect><rect x="138" y="106" width="12" height="20" rx="2" opacity=".6"></rect><rect x="156" y="92" width="12" height="34" rx="2"></rect><rect x="174" y="104" width="12" height="22" rx="2" opacity=".6"></rect><rect x="192" y="98" width="12" height="28" rx="2" opacity=".8"></rect><rect x="210" y="110" width="12" height="16" rx="2" opacity=".5"></rect><rect x="228" y="96" width="12" height="30" rx="2"></rect></g>
           </svg>
         </div>
         <div class="card-body">
-          <span class="tag">Contribution en équipe · Next.js</span>
-          <h3>SOC Unified Platform</h3>
-          <p>Une plateforme interne qui centralise l'activité du SOC : tour de contrôle augmentée par l'IA, VOC, automatisation N1/N2/N3 et de nombreux autres modules.</p>
-          <p class="result">Le socle de mon mémoire sur le <b>SOC augmenté</b></p>
+          <span class="tag" data-k="t51">Contribution en équipe · Next.js</span>
+          <h3 data-k="t52">SOC Unified Platform</h3>
+          <p data-k="t53">Une plateforme interne qui centralise l'activité du SOC : tour de contrôle augmentée par l'IA, VOC, automatisation N1/N2/N3 et de nombreux autres modules.</p>
+          <p class="result" data-k="t54">Le socle de mon mémoire sur le <b>SOC augmenté</b></p>
         </div>
       </article>
       <article class="card">
         <div class="thumb" aria-hidden="true">
           <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" font-family="JetBrains Mono,monospace" font-size="9.5">
-            <rect x="16" y="16" width="248" height="118" rx="6" fill="#0b101c" stroke="#1d2840"/>
-            <circle cx="30" cy="28" r="3" fill="#2a3550"/><circle cx="40" cy="28" r="3" fill="#2a3550"/><circle cx="50" cy="28" r="3" fill="#2a3550"/>
-            <text x="28" y="52" fill="#6fb2ff">$ toolkit collect --triage</text>
-            <text x="28" y="68" fill="#8b95ab">[+] KAPE targets ........ ok</text>
-            <text x="28" y="84" fill="#8b95ab">[+] memory dump ......... ok</text>
-            <text x="28" y="100" fill="#8b95ab">[+] volatility3 plugins . ok</text>
-            <text x="28" y="118" fill="#5fd69a">[✓] rapport DFIR généré</text>
-            <rect x="160" y="110" width="7" height="11" fill="#3d8bff"/>
+            <rect x="16" y="16" width="248" height="118" rx="6" fill="#0b101c" stroke="#1d2840"></rect>
+            <circle cx="30" cy="28" r="3" fill="#2a3550"></circle><circle cx="40" cy="28" r="3" fill="#2a3550"></circle><circle cx="50" cy="28" r="3" fill="#2a3550"></circle>
+            <text x="28" y="52" fill="#6fb2ff" data-k="t55">$ toolkit collect --triage</text>
+            <text x="28" y="68" fill="#8b95ab" data-k="t56">[+] KAPE targets ........ ok</text>
+            <text x="28" y="84" fill="#8b95ab" data-k="t57">[+] memory dump ......... ok</text>
+            <text x="28" y="100" fill="#8b95ab" data-k="t58">[+] volatility3 plugins . ok</text>
+            <text x="28" y="118" fill="#5fd69a" data-k="t59">[✓] rapport DFIR généré</text>
+            
           </svg>
         </div>
         <div class="card-body">
-          <span class="tag">DFIR · KAPE, Volatility 3</span>
-          <h3>Toolkit de forensics automatisé</h3>
-          <p>Une collecte et une analyse clé en main, utilisées par les équipes SI du groupe à l'international.</p>
-          <p class="result">Investigation : <b>7 j → 24 h</b>, rapport en <b>10 min</b></p>
+          <span class="tag" data-k="t60">DFIR · KAPE, Volatility 3</span>
+          <h3 data-k="t61">Toolkit de forensics automatisé</h3>
+          <p data-k="t62">Une collecte et une analyse clé en main, utilisées par les équipes SI du groupe à l'international.</p>
+          <p class="result" data-k="t63">Investigation : <b>7 j → 24 h</b>, rapport en <b>10 min</b></p>
         </div>
       </article>
       <article class="card">
         <div class="thumb" aria-hidden="true">
           <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" font-family="Manrope,sans-serif" font-size="9">
-            <g fill="#0f1626" stroke="#1d2840"><rect x="16" y="58" width="56" height="34" rx="6"/><rect x="112" y="20" width="56" height="34" rx="6"/><rect x="112" y="96" width="56" height="34" rx="6"/><rect x="208" y="58" width="56" height="34" rx="6"/></g>
-            <g fill="none" stroke="#3d8bff" stroke-width="1.6"><path d="M72 75h20q10 0 10-10V47q0-10 10-10"/><path d="M72 75h20q10 0 10 10v18q0 10 10 10"/><path d="M168 37h10q10 0 10 10v18q0 10 10 10h10"/><path d="M168 113h10q10 0 10-10V85q0-10 10-10"/></g>
-            <g fill="#c7cede" text-anchor="middle"><text x="44" y="78">Alerte</text><text x="140" y="40">Enrichir</text><text x="140" y="116">Contenir</text><text x="236" y="78">Clôturer</text></g>
-            <circle cx="102" cy="56" r="3" fill="#6fb2ff"/>
+            <g fill="#0f1626" stroke="#1d2840"><rect x="16" y="58" width="56" height="34" rx="6"></rect><rect x="112" y="20" width="56" height="34" rx="6"></rect><rect x="112" y="96" width="56" height="34" rx="6"></rect><rect x="208" y="58" width="56" height="34" rx="6"></rect></g>
+            <g fill="none" stroke="#3d8bff" stroke-width="1.6"><path d="M72 75h20q10 0 10-10V47q0-10 10-10"></path><path d="M72 75h20q10 0 10 10v18q0 10 10 10"></path><path d="M168 37h10q10 0 10 10v18q0 10 10 10h10"></path><path d="M168 113h10q10 0 10-10V85q0-10 10-10"></path></g>
+            <g fill="#c7cede" text-anchor="middle"><text x="44" y="78" data-k="t64">Alerte</text><text x="140" y="40" data-k="t65">Enrichir</text><text x="140" y="116" data-k="t66">Contenir</text><text x="236" y="78" data-k="t67">Clôturer</text></g>
+            <circle cx="102" cy="56" r="3" fill="#6fb2ff"></circle>
           </svg>
         </div>
         <div class="card-body">
-          <span class="tag">SOAR · Sigma, SOL</span>
-          <h3>Playbooks et règles de détection</h3>
-          <p>Des playbooks d'automatisation et un réglage des règles pour fiabiliser et accélérer le traitement des alertes.</p>
-          <p class="result"><b>−60 %</b> de faux positifs, analyse <b>24 h → 10 min</b></p>
+          <span class="tag" data-k="t68">SOAR · Sigma, SOL</span>
+          <h3 data-k="t69">Playbooks et règles de détection</h3>
+          <p data-k="t70">Des playbooks d'automatisation et un réglage des règles pour fiabiliser et accélérer le traitement des alertes.</p>
+          <p class="result" data-k="t71"><b>−60 %</b> de faux positifs, analyse <b>24 h → 10 min</b></p>
         </div>
       </article>
       <article class="card">
         <div class="thumb" aria-hidden="true">
           <svg viewBox="0 0 280 150" preserveAspectRatio="xMidYMid slice" font-family="JetBrains Mono,monospace" font-size="8.5">
-            <g fill="#0f1626" stroke="#1d2840"><rect x="16" y="22" width="70" height="22" rx="5"/><rect x="16" y="64" width="70" height="22" rx="5"/><rect x="16" y="106" width="70" height="22" rx="5"/></g>
-            <g fill="#8b95ab"><text x="26" y="36">firewall</text><text x="26" y="78">proxy</text><text x="26" y="120">cloud</text></g>
-            <g fill="none" stroke="#3d8bff" stroke-width="1.5" stroke-dasharray="3 4"><path d="M86 33q60 0 90 42"/><path d="M86 75h90"/><path d="M86 117q60 0 90-42"/></g>
-            <circle cx="214" cy="75" r="34" fill="rgba(61,139,255,.08)" stroke="#3d8bff" stroke-width="1.5"/>
-            <text x="214" y="72" text-anchor="middle" fill="#6fb2ff" font-size="9">SIEM</text><text x="214" y="85" text-anchor="middle" fill="#8b95ab" font-size="7.5">normalisé</text>
+            <g fill="#0f1626" stroke="#1d2840"><rect x="16" y="22" width="70" height="22" rx="5"></rect><rect x="16" y="64" width="70" height="22" rx="5"></rect><rect x="16" y="106" width="70" height="22" rx="5"></rect></g>
+            <g fill="#8b95ab"><text x="26" y="36" data-k="t72">firewall</text><text x="26" y="78" data-k="t73">proxy</text><text x="26" y="120" data-k="t74">cloud</text></g>
+            <g fill="none" stroke="#3d8bff" stroke-width="1.5" stroke-dasharray="3 4"><path d="M86 33q60 0 90 42"></path><path d="M86 75h90"></path><path d="M86 117q60 0 90-42"></path></g>
+            <circle cx="214" cy="75" r="34" fill="rgba(61,139,255,.08)" stroke="#3d8bff" stroke-width="1.5"></circle>
+            <text x="214" y="72" text-anchor="middle" fill="#6fb2ff" font-size="9" data-k="t75">SIEM</text><text x="214" y="85" text-anchor="middle" fill="#8b95ab" font-size="7.5" data-k="t76">normalisé</text>
           </svg>
         </div>
         <div class="card-body">
-          <span class="tag">Chef de projet · Sekoia.io</span>
-          <h3>Onboarding de sources de logs</h3>
-          <p>Cadrage, intégration dans le SIEM et suivi avec les équipes concernées pour étendre la couverture de détection.</p>
-          <p class="result">Plus de visibilité, <b>moins d'angles morts</b></p>
+          <span class="tag" data-k="t77">Chef de projet · Sekoia.io</span>
+          <h3 data-k="t78">Onboarding de sources de logs</h3>
+          <p data-k="t79">Cadrage, intégration dans le SIEM et suivi avec les équipes concernées pour étendre la couverture de détection.</p>
+          <p class="result" data-k="t80">Plus de visibilité, <b>moins d'angles morts</b></p>
         </div>
       </article>
     </div>
@@ -423,24 +428,24 @@ footer{padding:44px 0 36px;color:var(--muted);font-size:12px;display:flex;justif
 
 <section id="methode">
   <div class="wrap">
-    <p class="eyebrow">Méthode</p>
-    <h2>Comment je traite un incident</h2>
+    <p class="eyebrow" data-k="t81">Méthode</p>
+    <h2 data-k="t82">Comment je traite un incident</h2>
     <div class="steps">
       <div class="step">
-        <div class="n"><span>01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"/></svg></div>
-        <h3>Détecter</h3><p>Alertes EDR/XDR et SIEM, hunting proactif en KQL et SOL.</p>
+        <div class="n"><span data-k="t83">01</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-7 4 14 3-7h6"></path></svg></div>
+        <h3 data-k="t84">Détecter</h3><p data-k="t85">Alertes EDR/XDR et SIEM, hunting proactif en KQL et SOL.</p>
       </div>
       <div class="step">
-        <div class="n"><span>02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4L4 5Z"/></svg></div>
-        <h3>Qualifier</h3><p>Faux positif ou vraie menace : contexte, enrichissement CTI, sévérité.</p>
+        <div class="n"><span data-k="t86">02</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 8v6l-4-2v-4L4 5Z"></path></svg></div>
+        <h3 data-k="t87">Qualifier</h3><p data-k="t88">Faux positif ou vraie menace : contexte, enrichissement CTI, sévérité.</p>
       </div>
       <div class="step">
-        <div class="n"><span>03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></div>
-        <h3>Investiguer et remédier</h3><p>Forensics, chronologie, confinement et remédiation avec les équipes.</p>
+        <div class="n"><span data-k="t89">03</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></svg></div>
+        <h3 data-k="t90">Investiguer et remédier</h3><p data-k="t91">Forensics, chronologie, confinement et remédiation avec les équipes.</p>
       </div>
       <div class="step">
-        <div class="n"><span>04</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"/></svg></div>
-        <h3>Capitaliser</h3><p>Une règle, un playbook ou une fiche réflexe pour que le suivant aille plus vite.</p>
+        <div class="n"><span data-k="t92">04</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4"></path></svg></div>
+        <h3 data-k="t93">Capitaliser</h3><p data-k="t94">Une règle, un playbook ou une fiche réflexe pour que le suivant aille plus vite.</p>
       </div>
     </div>
   </div>
@@ -448,49 +453,49 @@ footer{padding:44px 0 36px;color:var(--muted);font-size:12px;display:flex;justif
 
 <section id="parcours">
   <div class="wrap">
-    <p class="eyebrow">Parcours</p>
-    <h2>Du conseil au terrain opérationnel</h2>
+    <p class="eyebrow" data-k="t95">Parcours</p>
+    <h2 data-k="t96">Du conseil au terrain opérationnel</h2>
     <div class="about">
       <figure class="portrait">
-        <div class="avatar" role="img" aria-label="Emplacement de la photo de Benjamin Brunellière">
+        <div class="avatar" role="img" aria-label="Emplacement de la photo de Benjamin Brunelliere">
           <svg viewBox="0 0 300 300" aria-hidden="true">
-            <defs><radialGradient id="av" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#12203a"/><stop offset="1" stop-color="#080c16"/></radialGradient></defs>
-            <rect width="300" height="300" fill="url(#av)"/>
-            <g fill="none" stroke="#1a2333" stroke-width="1"><path d="M0 75h300M0 150h300M0 225h300M75 0v300M150 0v300M225 0v300"/></g>
-            <circle cx="150" cy="118" r="46" fill="#121b2d" stroke="rgba(111,178,255,.35)" stroke-width="1.5"/>
-            <path d="M62 300c6-58 44-92 88-92s82 34 88 92" fill="#121b2d" stroke="rgba(111,178,255,.35)" stroke-width="1.5"/>
-            <text x="150" y="129" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="34" fill="#6fb2ff">BB</text>
+            <defs><radialGradient id="av" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#12203a"></stop><stop offset="1" stop-color="#080c16"></stop></radialGradient></defs>
+            <rect width="300" height="300" fill="url(#av)"></rect>
+            <g fill="none" stroke="#1a2333" stroke-width="1"><path d="M0 75h300M0 150h300M0 225h300M75 0v300M150 0v300M225 0v300"></path></g>
+            <circle cx="150" cy="118" r="46" fill="#121b2d" stroke="rgba(111,178,255,.35)" stroke-width="1.5"></circle>
+            <path d="M62 300c6-58 44-92 88-92s82 34 88 92" fill="#121b2d" stroke="rgba(111,178,255,.35)" stroke-width="1.5"></path>
+            <text x="150" y="129" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="34" fill="#6fb2ff" data-k="t97">BB</text>
           </svg>
         </div>
-        <figcaption><small>Castres · Occitanie</small>Benjamin Brunellière</figcaption>
+        <figcaption data-k="t98"><small>Castres · Occitanie</small>Benjamin Brunelliere</figcaption>
       </figure>
       <div>
-        <p class="intro">Ingénieur en réseaux et cybersécurité, j'ai choisi le SOC pour vivre la sécurité au quotidien. <span>Mon objectif : garder une base technique solide tout en apprenant à structurer et faire évoluer un SOC.</span></p>
+        <p class="intro" data-k="t99">Ingénieur en réseaux et cybersécurité, j'ai choisi le SOC pour vivre la sécurité au quotidien. <span>Mon objectif : garder une base technique solide tout en apprenant à structurer et faire évoluer un SOC.</span></p>
         <ol class="timeline">
           <li class="now">
-            <p class="when">sept. 2025 – déc. 2026</p>
-            <h3>Analyste SOC N2/N3 <span>· Pierre Fabre, Castres</span></h3>
-            <p>Alternance. Incidents majeurs pilotés en équipe, 2 pentests détectés et traités côté SOC, toolkit forensics, playbooks SOAR, onboarding de logs.</p>
+            <p class="when" data-k="t100">sept. 2025 – déc. 2026</p>
+            <h3 data-k="t101">Analyste SOC N2/N3 <span>· Pierre Fabre, Castres</span></h3>
+            <p data-k="t102">Alternance. Incidents majeurs pilotés en équipe, 2 pentests détectés et traités côté SOC, toolkit forensics, playbooks SOAR, onboarding de logs.</p>
           </li>
           <li>
-            <p class="when">2025 – 2026</p>
-            <h3>Mastère Manager de la Cybersécurité <span>· ISCOD</span></h3>
-            <p>Mémoire : unifier et automatiser les processus SOC par une plateforme centralisée, vers un SOC augmenté (outils fragmentés, faux positifs, NIS2).</p>
+            <p class="when" data-k="t103">2025 – 2026</p>
+            <h3 data-k="t104">Mastère Manager de la Cybersécurité <span>· ISCOD</span></h3>
+            <p data-k="t105">Mémoire : unifier et automatiser les processus SOC par une plateforme centralisée, vers un SOC augmenté (outils fragmentés, faux positifs, NIS2).</p>
           </li>
           <li>
-            <p class="when">avr. – sept. 2024</p>
-            <h3>Consultant cybersécurité <span>· Wavestone, Marseille</span></h3>
-            <p>Stratégies Zero Trust et ZTNA, analyse des impacts sur les accès, les réseaux et les opérations.</p>
+            <p class="when" data-k="t106">avr. – sept. 2024</p>
+            <h3 data-k="t107">Consultant cybersécurité <span>· Wavestone, Marseille</span></h3>
+            <p data-k="t108">Stratégies Zero Trust et ZTNA, analyse des impacts sur les accès, les réseaux et les opérations.</p>
           </li>
           <li>
-            <p class="when">janv. – mars 2024</p>
-            <h3>Chercheur en cybersécurité <span>· Framatome, Erlangen</span></h3>
-            <p>Interface sécurisée (Node.js, MongoDB) conforme ISO 27002 et 27019, durcissement et tests de vulnérabilités.</p>
+            <p class="when" data-k="t109">janv. – mars 2024</p>
+            <h3 data-k="t110">Chercheur en cybersécurité <span>· Framatome, Erlangen</span></h3>
+            <p data-k="t111">Interface sécurisée (Node.js, MongoDB) conforme ISO 27002 et 27019, durcissement et tests de vulnérabilités.</p>
           </li>
           <li>
-            <p class="when">2019 – 2024</p>
-            <h3>Diplôme d'ingénieur, option cybersécurité <span>· ESAIP</span></h3>
-            <p>Semestres à Santiago (Chili) et Budapest (Hongrie).</p>
+            <p class="when" data-k="t112">2019 – 2024</p>
+            <h3 data-k="t113">Diplôme d'ingénieur, option cybersécurité <span>· ESAIP</span></h3>
+            <p data-k="t114">Semestres à Santiago (Chili) et Budapest (Hongrie).</p>
           </li>
         </ol>
       </div>
@@ -500,39 +505,39 @@ footer{padding:44px 0 36px;color:var(--muted);font-size:12px;display:flex;justif
 
 <section id="stack">
   <div class="wrap">
-    <p class="eyebrow">Stack et certifications</p>
-    <h2>Les outils que j'utilise au quotidien</h2>
+    <p class="eyebrow" data-k="t115">Stack et certifications</p>
+    <h2 data-k="t116">Les outils que j'utilise au quotidien</h2>
     <div class="grid2">
       <div class="panel">
-        <h3>Technologies</h3>
-        <div class="group"><h4>Détection et réponse</h4><div class="chips"><span class="chip hl">Defender for Endpoint</span><span class="chip hl">Defender XDR</span><span class="chip">Defender for Office 365</span><span class="chip hl">Cortex XDR</span><span class="chip hl">Sekoia.io</span><span class="chip">Entra ID</span><span class="chip">Azure</span></div></div>
-        <div class="group"><h4>Détection et hunting</h4><div class="chips"><span class="chip hl">KQL</span><span class="chip hl">SOL</span><span class="chip">Sigma</span><span class="chip">MITRE ATT&amp;CK</span><span class="chip">Pyramid of Pain</span><span class="chip">Yara</span><span class="chip">OpenCTI</span></div></div>
-        <div class="group"><h4>DFIR</h4><div class="chips"><span class="chip hl">KAPE</span><span class="chip hl">Volatility 3</span><span class="chip">Artefacts système</span></div></div>
-        <div class="group"><h4>Automatisation, IA et dev</h4><div class="chips"><span class="chip hl">Playbooks SOAR</span><span class="chip">LLM et agents IA</span><span class="chip">MCP</span><span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Next.js</span><span class="chip">Linux</span><span class="chip">Windows</span></div></div>
-        <div class="group" style="margin-bottom:0"><h4>Référentiels</h4><div class="chips"><span class="chip">NIS2</span><span class="chip">ISO 27001/27002/27035</span><span class="chip">EBIOS RM</span><span class="chip">MITRE ATLAS</span><span class="chip">D3FEND</span><span class="chip">OWASP Top 10 LLM</span></div></div>
+        <h3 data-k="t117">Technologies</h3>
+        <div class="group"><h4 data-k="t118">Détection et réponse</h4><div class="chips"><span class="chip hl" data-k="t119">Defender for Endpoint</span><span class="chip hl" data-k="t120">Defender XDR</span><span class="chip" data-k="t121">Defender for Office 365</span><span class="chip hl" data-k="t122">Cortex XDR</span><span class="chip hl" data-k="t123">Sekoia.io</span><span class="chip" data-k="t124">Entra ID</span><span class="chip" data-k="t125">Azure</span></div></div>
+        <div class="group"><h4 data-k="t126">Détection et hunting</h4><div class="chips"><span class="chip hl" data-k="t127">KQL</span><span class="chip hl" data-k="t128">SOL</span><span class="chip" data-k="t129">Sigma</span><span class="chip" data-k="t130">MITRE ATT&amp;CK</span><span class="chip" data-k="t131">Pyramid of Pain</span><span class="chip" data-k="t132">Yara</span><span class="chip" data-k="t133">OpenCTI</span></div></div>
+        <div class="group"><h4 data-k="t134">DFIR</h4><div class="chips"><span class="chip hl" data-k="t135">KAPE</span><span class="chip hl" data-k="t136">Volatility 3</span><span class="chip" data-k="t137">Artefacts système</span></div></div>
+        <div class="group"><h4 data-k="t138">Automatisation, IA et dev</h4><div class="chips"><span class="chip hl" data-k="t139">Playbooks SOAR</span><span class="chip" data-k="t140">LLM et agents IA</span><span class="chip" data-k="t141">MCP</span><span class="chip" data-k="t142">Python</span><span class="chip" data-k="t143">Bash</span><span class="chip" data-k="t144">Next.js</span><span class="chip" data-k="t145">Linux</span><span class="chip" data-k="t146">Windows</span></div></div>
+        <div class="group" style="margin-bottom:0"><h4 data-k="t147">Référentiels</h4><div class="chips"><span class="chip" data-k="t148">NIS2</span><span class="chip" data-k="t149">ISO 27001/27002/27035</span><span class="chip" data-k="t150">EBIOS RM</span><span class="chip" data-k="t151">MITRE ATLAS</span><span class="chip" data-k="t152">D3FEND</span><span class="chip" data-k="t153">OWASP Top 10 LLM</span></div></div>
       </div>
       <div class="panel">
-        <h3>Certifications et formations</h3>
-        <div class="cert"><svg aria-hidden="true"><use href="#i-shield"/></svg><div><b>Certified Sekoia.io Security Analyst (301) <span class="status ok">Obtenue</span></b><span>Après les parcours 101, 201 (formats personnalisés) et 202 (playbooks)</span></div></div>
+        <h3 data-k="t154">Certifications et formations</h3>
+        <div class="cert"><svg aria-hidden="true"><use href="#i-shield"></use></svg><div><b data-k="t155">Certified Sekoia.io Security Analyst (301) <span class="status ok">Obtenue</span></b><span data-k="t156">Après les parcours 101, 201 (formats personnalisés) et 202 (playbooks)</span></div></div>
         <div class="thm">
-          <div class="thm-top"><b>Top 4 %</b><span>des utilisateurs TryHackMe dans le monde</span></div>
+          <div class="thm-top"><b data-k="t157">Top 4 %</b><span data-k="t158">des utilisateurs TryHackMe dans le monde</span></div>
         </div>
-        <div class="cert"><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>TryHackMe SOC Level 1 <span class="status ok">Terminé</span></b><span>Parcours analyste SOC</span></div></div>
-        <div class="cert"><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>TryHackMe SOC Level 2 <span class="status wip">En cours</span></b><span>Détection avancée et investigation</span></div></div>
-        <div class="cert"><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>TryHackMe AI Security <span class="status wip">En cours</span></b><span>Sécurité des systèmes d'IA</span></div></div>
-        <div class="cert"><svg aria-hidden="true"><use href="#i-check"/></svg><div><b>Langues</b><span>Français natif · Anglais B2 (TOEIC 810) · Espagnol B1</span></div></div>
+        <div class="cert"><svg aria-hidden="true"><use href="#i-check"></use></svg><div><b data-k="t159">TryHackMe SOC Level 1 <span class="status ok">Terminé</span></b><span data-k="t160">Parcours analyste SOC</span></div></div>
+        <div class="cert"><svg aria-hidden="true"><use href="#i-check"></use></svg><div><b data-k="t161">TryHackMe SOC Level 2 <span class="status wip">En cours</span></b><span data-k="t162">Détection avancée et investigation</span></div></div>
+        <div class="cert"><svg aria-hidden="true"><use href="#i-check"></use></svg><div><b data-k="t163">TryHackMe AI Security <span class="status wip">En cours</span></b><span data-k="t164">Sécurité des systèmes d'IA</span></div></div>
+        <div class="cert"><svg aria-hidden="true"><use href="#i-check"></use></svg><div><b data-k="t165">Langues</b><span data-k="t166">Français natif · Anglais B2 (TOEIC 810) · Espagnol B1</span></div></div>
       </div>
     </div>
 
     <div class="contact" id="contact">
       <div>
-        <p class="eyebrow"><b>Disponible janvier 2027</b> · CDI, mission ou ESN</p>
-        <h2>Parlons de votre <span class="blue">SOC</span>.</h2>
-        <p>Je cherche un poste d'analyste SOC N2/N3, de détection ou d'automatisation. Mobilité France, télétravail possible.</p>
+        <p class="eyebrow" data-k="t167"><b>Disponible janvier 2027</b> · CDI, mission ou ESN</p>
+        <h2 data-k="t168">Parlons de votre <span class="blue">SOC</span>.</h2>
+        <p data-k="t169">Je cherche un poste d'analyste SOC N2/N3, de détection ou d'automatisation. Mobilité France, télétravail possible.</p>
       </div>
       <div class="contact-list">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg><span><small>E-mail</small>benjamin.brunelliere@gmail.com</span></div>
-        <a href="https://www.linkedin.com/in/benjamin-brunelliere-6a0b26194/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span><small>LinkedIn</small>benjamin-brunelliere</span></a>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3.5 6 8.5 7 8.5-7"></path></svg><span data-k="t170"><small>E-mail</small>benjamin.brunelliere@gmail.com</span></div>
+        <a href="https://www.linkedin.com/in/benjamin-brunelliere-6a0b26194/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg><span data-k="t171"><small>LinkedIn</small>benjamin-brunelliere</span></a>
       </div>
     </div>
   </div>
@@ -540,7 +545,30 @@ footer{padding:44px 0 36px;color:var(--muted);font-size:12px;display:flex;justif
 </main>
 
 <div class="wrap">
-  <footer><span>© 2026 Benjamin Brunellière</span><span>Analyste SOC N2/N3 · SOC augmenté · DFIR · Automatisation</span></footer>
+  <footer><span data-k="t172">© 2026 Benjamin Brunelliere</span><span data-k="t173">Analyste SOC N2/N3 · SOC augmenté · DFIR · Automatisation</span></footer>
 </div>
-</body>
-</html>
+<script>
+(function(){
+  var EN={"t1": "B. BRUNELLIERE<small>SOC ANALYST L2/L3</small>", "t3": "Projects", "t4": "Method", "t5": "Background", "t7": "Contact me", "t9": "SOC L2/L3 <span aria-hidden=\"true\">/</span> DFIR <span aria-hidden=\"true\">/</span> Automation", "t10": "Detect.<br><em>Investigate.</em><br>Automate.", "t11": "SOC analyst at <strong>Pierre Fabre</strong>, I build the tools that save the SOC hours: automated forensics, SOAR playbooks and a central platform for an <strong>augmented SOC</strong>.", "t12": "See my projects <span aria-hidden=\"true\">→</span>", "t13": "Available January 2027", "t15": "<svg aria-hidden=\"true\"><use href=\"#i-check\"></use></svg>Engineering degree, ESAIP", "t16": "<svg aria-hidden=\"true\"><use href=\"#i-check\"></use></svg>MSc Cybersecurity, ISCOD", "t17": "<svg aria-hidden=\"true\"><use href=\"#i-check\"></use></svg>Top 4% on TryHackMe", "t18": "<svg aria-hidden=\"true\"><use href=\"#i-check\"></use></svg>Castres · open to relocation in France", "t19": "DETECT", "t20": "INVESTIGATE", "t21": "AUTOMATE", "t23": "What I bring to a SOC", "t24": "From daily operations to tooling: handle the alert, then make sure the next one is handled faster.", "t25": "Incident response", "t26": "From triage to remediation", "t30": "KAPE, Volatility 3, artifacts", "t31": "SOAR automation", "t32": "Playbooks, enrichment", "t33": "AI applied to the SOC", "t35": "Project management", "t36": "Log onboarding, internal tools", "t37": "<b>Measured results</b> · Pierre Fabre, 2025–2026", "t38": "Less noise, faster response.", "t39": "−60%", "t40": "false positives after tuning rules and playbooks", "t41": "24 h → 10 min", "t42": "to analyse an incident", "t43": "7 d → 24 h", "t44": "for a forensic investigation", "t46": "to generate a DFIR report", "t47": "Projects", "t48": "What I've built", "t49": "Built in the Pierre Fabre SOC. Internal details stay internal: I'm happy to walk through them in an interview.", "t51": "Team contribution · Next.js", "t53": "An internal platform that brings the SOC's activity together: an AI-augmented control tower, a VOC, L1/L2/L3 automation and many other modules.", "t54": "The foundation of my master's thesis on the <b>augmented SOC</b>", "t59": "[✓] DFIR report generated", "t61": "Automated forensics toolkit", "t62": "Turnkey collection and analysis, used by the group's IT teams worldwide.", "t63": "Investigation: <b>7 d → 24 h</b>, report in <b>10 min</b>", "t64": "Alert", "t65": "Enrich", "t66": "Contain", "t67": "Close", "t69": "Playbooks and detection rules", "t70": "Automation playbooks and rule tuning to make alert handling more reliable and faster.", "t71": "<b>−60%</b> false positives, analysis <b>24 h → 10 min</b>", "t76": "normalized", "t77": "Project lead · Sekoia.io", "t78": "Log source onboarding", "t79": "Scoping, SIEM integration and follow-up with the teams involved to extend detection coverage.", "t80": "More visibility, <b>fewer blind spots</b>", "t81": "Method", "t82": "How I handle an incident", "t84": "Detect", "t85": "EDR/XDR and SIEM alerts, proactive hunting in KQL and SOL.", "t87": "Triage", "t88": "False positive or real threat: context, CTI enrichment, severity.", "t90": "Investigate and remediate", "t91": "Forensics, timeline, containment and remediation with the teams.", "t93": "Capitalize", "t94": "A rule, a playbook or a response sheet so the next one goes faster.", "t95": "Background", "t96": "From consulting to hands-on operations", "t98": "<small>Castres · Occitanie, France</small>Benjamin Brunelliere", "t99": "Network and security engineer, I chose the SOC to work on security every day. <span>My goal: keep a strong technical base while learning to structure and grow a SOC.</span>", "t100": "Sep 2025 – Dec 2026", "t101": "SOC Analyst L2/L3 <span>· Pierre Fabre, Castres</span>", "t102": "Work-study. Major incidents handled as a team, 2 pentests detected and handled by the SOC, forensics toolkit, SOAR playbooks, log onboarding.", "t104": "MSc in Cybersecurity Management <span>· ISCOD</span>", "t105": "Thesis: unifying and automating SOC processes through a central platform, towards an augmented SOC (fragmented tools, false positives, NIS2).", "t106": "Apr – Sep 2024", "t107": "Cybersecurity consultant intern <span>· Wavestone, Marseille</span>", "t108": "Zero Trust and ZTNA strategies, impact analysis on access, networks and operations.", "t109": "Jan – Mar 2024", "t110": "Cybersecurity research intern <span>· Framatome, Erlangen</span>", "t111": "Secure interface (Node.js, MongoDB) compliant with ISO 27002 and 27019, hardening and vulnerability testing.", "t113": "Engineering degree, cybersecurity major <span>· ESAIP</span>", "t114": "Exchange semesters in Santiago (Chile) and Budapest (Hungary).", "t115": "Stack and certifications", "t116": "The tools I use every day", "t118": "Detection and response", "t126": "Detection and hunting", "t137": "System artifacts", "t138": "Automation, AI and dev", "t139": "SOAR playbooks", "t140": "LLMs and AI agents", "t147": "Frameworks", "t154": "Certifications and training", "t155": "Certified Sekoia.io Security Analyst (301) <span class=\"status ok\">Earned</span>", "t156": "After courses 101, 201 (custom formats) and 202 (playbooks)", "t157": "Top 4%", "t158": "of TryHackMe users worldwide", "t159": "TryHackMe SOC Level 1 <span class=\"status ok\">Completed</span>", "t160": "SOC analyst path", "t161": "TryHackMe SOC Level 2 <span class=\"status wip\">In progress</span>", "t162": "Advanced detection and investigation", "t163": "TryHackMe AI Security <span class=\"status wip\">In progress</span>", "t164": "Security of AI systems", "t165": "Languages", "t166": "French (native) · English B2 (TOEIC 810) · Spanish B1", "t167": "<b>Available January 2027</b> · permanent role, contract or consulting firm", "t168": "Let's talk about your <span class=\"blue\">SOC</span>.", "t169": "I'm looking for a SOC analyst L2/L3, detection or automation role. Open to relocation in France, remote-friendly.", "t173": "SOC Analyst L2/L3 · Augmented SOC · DFIR · Automation"};
+  var META={fr:{title:"Benjamin Brunelliere · Analyste SOC",desc:"Analyste SOC N2/N3 : réponse à incident, DFIR, automatisation SOAR et IA pour un SOC augmenté.",avatar:"Emplacement de la photo de Benjamin Brunelliere",nav:"Navigation principale"},
+            en:{title:"Benjamin Brunelliere · SOC Analyst",desc:"SOC Analyst L2/L3: incident response, DFIR, SOAR automation and AI for an augmented SOC.",avatar:"Placeholder for Benjamin Brunelliere's photo",nav:"Main navigation"}};
+  var els=[].slice.call(document.querySelectorAll('[data-k]'));
+  els.forEach(function(el){el._fr=el.innerHTML;});
+  function apply(lang){
+    els.forEach(function(el){var t=EN[el.getAttribute('data-k')];el.innerHTML=(lang==='en'&&t)?t:el._fr;});
+    var m=META[lang];document.documentElement.lang=lang;document.title=m.title;
+    var md=document.querySelector('meta[name="description"]');if(md)md.content=m.desc;
+    var av=document.querySelector('.avatar');if(av)av.setAttribute('aria-label',m.avatar);
+    var nv=document.querySelector('nav');if(nv)nv.setAttribute('aria-label',m.nav);
+    ['fr','en'].forEach(function(l){document.getElementById('lang-'+l).setAttribute('aria-pressed',String(l===lang));});
+    try{localStorage.setItem('lang',lang);}catch(e){}
+  }
+  var start='fr';
+  try{start=localStorage.getItem('lang')||((navigator.language||'fr').toLowerCase().indexOf('fr')===0?'fr':'en');}catch(e){}
+  if(/[?&]lang=en/.test(location.search))start='en';
+  if(/[?&]lang=fr/.test(location.search))start='fr';
+  document.querySelectorAll('.lang button').forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-lang'));});});
+  apply(start);
+})();
+</script>
+</body></html>

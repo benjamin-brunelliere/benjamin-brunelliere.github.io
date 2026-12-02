@@ -1,4 +1,4 @@
-# Portfolio · Benjamin Brunellière
+# Portfolio · Benjamin Brunelliere
 
 Analyste SOC N2/N3 · SOC augmenté · DFIR · Automatisation
 
