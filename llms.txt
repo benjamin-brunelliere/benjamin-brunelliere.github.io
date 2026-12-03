@@ -11,7 +11,7 @@
 
 ## Compétences
 - Détection et réponse : Microsoft Defender for Endpoint, Defender XDR, Defender for Office 365, Cortex XDR, Sekoia.io (règles SOL et Sigma), KQL.
-- DFIR : KAPE, Volatility 3. Threat intel : MITRE ATT&CK, Yara, OpenCTI.
+- DFIR : KAPE (toolkit d’analyse automatisée par scénarios), notions de Volatility 3. Threat intel : MITRE ATT&CK, Yara, OpenCTI.
 - Automatisation et IA : playbooks SOAR, LLM et agents IA, MCP, Python, Bash, Next.js.
 - Référentiels : NIS2, ISO 27001/27002/27035, EBIOS RM, MITRE ATLAS, D3FEND, OWASP Top 10 LLM.
 - Certifications : Certified Sekoia.io Security Analyst (301) ; TryHackMe SOC Level 1 (top 4 % des utilisateurs).
