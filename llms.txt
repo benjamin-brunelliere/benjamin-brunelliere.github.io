@@ -18,6 +18,7 @@
 - Langues : français (natif), anglais B2 (TOEIC 810), espagnol B1.
 
 ## Liens
+- [Étude de cas : internaliser la forensique dans un SOC](https://benjamin-brunelliere.github.io/etude-de-cas/toolkit-forensics/) : module DFIR automatisé (KAPE, scénarios, IA, validation analyste), 10 analyses dans 3 pays, investigation de 7 jours à 24 h
 - [Portfolio](https://benjamin-brunelliere.github.io/) : version française ; anglais avec ?lang=en
 - [CV (PDF, français)](https://benjamin-brunelliere.github.io/Benjamin_Brunelliere_CV.pdf)
 - [LinkedIn](https://www.linkedin.com/in/benjamin-brunelliere-6a0b26194/)
