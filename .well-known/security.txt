@@ -1,0 +1,7 @@
+# Portfolio de Benjamin Brunelliere : contact pour signaler une faille de sécurité sur ce site
+# Portfolio of Benjamin Brunelliere: contact to report a security issue on this site
+Contact: mailto:benjamin.brunelliere@gmail.com
+Contact: https://www.linkedin.com/in/benjamin-brunelliere-6a0b26194/
+Expires: 2027-11-30T23:00:00.000Z
+Preferred-Languages: fr, en
+Canonical: https://benjamin-brunelliere.github.io/.well-known/security.txt

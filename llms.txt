@@ -1,0 +1,24 @@
+# Benjamin Brunelliere
+
+> Analyste SOC N2/N3 basé à Castres (France), disponible à partir de janvier 2027 pour un poste d'analyste SOC N2/N3, de détection ou d'automatisation (CDI, mission ou ESN). Mobilité France, télétravail possible.
+
+## Profil
+- Ingénieur ESAIP (informatique, réseaux, option cybersécurité), Mastère Manager de la Cybersécurité (ISCOD, 2025–2026).
+- Alternance d'analyste SOC N2/N3 chez Pierre Fabre (sept. 2025 – déc. 2026) : réponse à incident, threat hunting, DFIR, automatisation SOAR, chef de projet onboarding de sources de logs.
+- Résultats mesurés : −60 % de faux positifs ; analyse d'incident de 24 h à 10 min ; investigation forensics de 7 jours à 24 h ; rapport DFIR généré en 10 min.
+- Contribution en équipe au SOC Unified Platform (Next.js), socle d'un mémoire sur le SOC augmenté.
+- Expériences précédentes : Wavestone (Zero Trust, ZTNA), Framatome (interface sécurisée conforme ISO 27002/27019).
+
+## Compétences
+- Détection et réponse : Microsoft Defender for Endpoint, Defender XDR, Defender for Office 365, Cortex XDR, Sekoia.io (règles SOL et Sigma), KQL.
+- DFIR : KAPE, Volatility 3. Threat intel : MITRE ATT&CK, Yara, OpenCTI.
+- Automatisation et IA : playbooks SOAR, LLM et agents IA, MCP, Python, Bash, Next.js.
+- Référentiels : NIS2, ISO 27001/27002/27035, EBIOS RM, MITRE ATLAS, D3FEND, OWASP Top 10 LLM.
+- Certifications : Certified Sekoia.io Security Analyst (301) ; TryHackMe SOC Level 1 (top 4 % des utilisateurs).
+- Langues : français (natif), anglais B2 (TOEIC 810), espagnol B1.
+
+## Liens
+- [Portfolio](https://benjamin-brunelliere.github.io/) : version française ; anglais avec ?lang=en
+- [CV (PDF, français)](https://benjamin-brunelliere.github.io/Benjamin_Brunelliere_CV.pdf)
+- [LinkedIn](https://www.linkedin.com/in/benjamin-brunelliere-6a0b26194/)
+- Contact : benjamin.brunelliere@gmail.com
